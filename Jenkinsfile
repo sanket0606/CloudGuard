@@ -12,7 +12,7 @@ pipeline {
         }
         stage('Test') {
     steps {
-        sh 'PYTHONPATH=. python3 -m pytest tests/ -v'
+         sh 'PYTHONPATH=. venv/bin/python -m pytest tests/ -v'
     }
 }
        
