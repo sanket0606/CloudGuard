@@ -11,8 +11,11 @@ pipeline {
             }
         }
         stage('Test') {
-            sh 'PYTHONPATH=. python3 -m pytest tests/ -v'
-        }
+    steps {
+        sh 'PYTHONPATH=. python3 -m pytest tests/ -v'
+    }
+}
+       
         stage('Build Docker image') {
             steps { sh 'docker build -t cloudguard:latest .' }
         }
