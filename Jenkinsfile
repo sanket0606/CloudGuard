@@ -11,7 +11,7 @@ pipeline {
             }
         }
         stage('Test') {
-            steps { sh 'venv/bin/pytest -q' }
+            sh 'PYTHONPATH=. python3 -m pytest tests/ -v'
         }
         stage('Build Docker image') {
             steps { sh 'docker build -t cloudguard:latest .' }
